@@ -13,7 +13,7 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%}
   body{background:#000;color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
-  /* Stage + phone */
+  [data-act]{cursor:pointer}  /* iOS Safari fires click on non-buttons only with a pointer cursor */
   #stage{height:100dvh;width:100vw;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% -10%,#100E0B,#000 60%)}
   #device{position:relative;width:100vw;height:100dvh;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
   @media(min-width:600px){
@@ -22,7 +22,6 @@
   #screen{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;-webkit-overflow-scrolling:touch}
   #screen::-webkit-scrollbar{display:none}
   .safe{padding-top:max(14px,env(safe-area-inset-top))}
-  /* Type */
   .eyebrow{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-grey)}
   .hero{font-family:var(--display);font-weight:400;font-size:56px;line-height:1.02;letter-spacing:-.02em}
   .h1{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.02em}
@@ -33,39 +32,40 @@
   .lab2{font-size:13px;color:var(--text-2)}
   .cap{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
   .gold{color:var(--gold-warm)}
-  /* Primitives */
   .pad{padding:16px 20px 0}
   .col{display:flex;flex-direction:column}
   .row{display:flex;align-items:center;justify-content:space-between}
   .poster{position:relative;overflow:hidden;background:linear-gradient(145deg,#151210,#0E0D0C 55%,#080808)}
+  .poster.p2{background:linear-gradient(145deg,#101314,#0C0E0F 55%,#080808)}
+  .poster.p3{background:linear-gradient(145deg,#161011,#0F0C0D 55%,#080808)}
+  .poster.p4{background:linear-gradient(150deg,#121410,#0D0F0C 55%,#080808)}
   .poster::after{content:'';position:absolute;inset:0;background:radial-gradient(90% 70% at 82% 8%,rgba(196,169,107,.09),transparent 60%)}
-  .scrim{position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,rgba(8,8,8,.45) 34%,transparent 64%)}
+  .scrim{position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,rgba(8,8,8,.45) 34%,transparent 64%);pointer-events:none}
   .on{position:absolute;left:20px;right:20px;bottom:20px}
   .pill{display:inline-flex;padding:4px 10px;border-radius:999px;border:.5px solid var(--gold-muted);color:var(--gold-grey);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
   .chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:.5px solid var(--text-2);color:var(--text-2);font-size:10px;letter-spacing:.06em}
   .chip.ok{border-color:var(--success);color:#7FB08D}.chip.pend{border-color:var(--pending);color:var(--gold-warm)}
   .card{background:var(--surface);border:.5px solid var(--border-subtle);border-radius:12px;overflow:hidden}
   .cardp{padding:16px}
-  .cta{display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;border:1px solid var(--gold);color:var(--gold-warm);font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;user-select:none;transition:transform .1s}
+  .cta{display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;border:1px solid var(--gold);color:var(--gold-warm);font-size:13px;letter-spacing:.1em;text-transform:uppercase;user-select:none;transition:transform .1s}
   .cta:active{transform:scale(.975)}
   .cta.ghost{border-color:var(--border-strong);color:var(--text)}
-  .chipbtn{border-radius:999px;border:.5px solid var(--border);padding:8px 15px;font-size:13px;color:var(--text-2);cursor:pointer;white-space:nowrap}
+  .chipbtn{border-radius:999px;border:.5px solid var(--border);padding:8px 15px;font-size:13px;color:var(--text-2);white-space:nowrap;user-select:none}
   .chipbtn.on{border:1px solid var(--gold);color:var(--gold-warm)}
   .divider{height:.5px;background:var(--border)}
-  .banner{border:.5px solid var(--gold-muted);background:var(--surface);border-radius:12px;padding:14px;cursor:pointer}
-  .tap{cursor:pointer}
-  .hscroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}.hscroll::-webkit-scrollbar{display:none}
+  .banner{border:.5px solid var(--gold-muted);background:var(--surface);border-radius:12px;padding:14px}
+  .hscroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}.hscroll::-webkit-scrollbar{display:none}
   input{background:var(--surface);border:.5px solid var(--border);border-radius:12px;padding:15px;color:var(--text);font-family:var(--sans);font-size:16px;width:100%;outline:none}
   input:focus{border-color:var(--gold-muted)}
-  /* Tab bar */
-  #tabbar{flex:none;height:64px;display:flex;justify-content:space-around;padding-top:8px;padding-bottom:max(6px,env(safe-area-inset-bottom));border-top:.5px solid var(--border-subtle);background:rgba(13,13,13,.85);backdrop-filter:blur(14px)}
-  .tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;letter-spacing:.03em;color:var(--text-3);cursor:pointer;flex:1}
-  .tab.on{color:var(--gold-warm)}.tab svg{width:22px;height:22px}
-  /* Concierge */
-  #concierge{position:absolute;right:16px;bottom:80px;width:52px;height:52px;border-radius:999px;background:rgba(20,18,14,.6);border:.5px solid var(--gold-muted);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(14px);cursor:pointer;z-index:20}
+  #tabbar{flex:none;display:grid;grid-template-columns:repeat(5,1fr);padding-top:8px;padding-bottom:max(6px,env(safe-area-inset-bottom));border-top:.5px solid var(--border-subtle);background:rgba(13,13,13,.9);backdrop-filter:blur(14px)}
+  .tab{min-width:0;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-size:9px;letter-spacing:.03em;color:var(--text-3);overflow:hidden;text-align:center}
+  .tab .ico{margin-bottom:4px}
+  .tab.on{color:var(--gold-warm)}
+  .tab .ico{width:24px;height:24px;display:flex;align-items:center;justify-content:center;flex:none}
+  .tab svg{width:22px;height:22px}
+  #concierge{position:absolute;right:16px;bottom:80px;width:52px;height:52px;border-radius:999px;background:rgba(20,18,14,.6);border:.5px solid var(--gold-muted);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(14px);z-index:20}
   #concierge svg{width:22px;height:22px}
-  .back{position:absolute;top:max(14px,env(safe-area-inset-top));left:16px;width:40px;height:40px;border-radius:999px;background:rgba(8,8,8,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20}
-  /* toast */
+  .back{position:absolute;top:max(14px,env(safe-area-inset-top));left:16px;width:40px;height:40px;border-radius:999px;background:rgba(8,8,8,.5);display:flex;align-items:center;justify-content:center;z-index:20}
   #toast{position:absolute;left:20px;right:20px;bottom:88px;background:var(--elevated);border:.5px solid var(--gold-muted);border-radius:12px;padding:14px 16px;opacity:0;transform:translateY(10px);transition:.25s;z-index:30;pointer-events:none}
   #toast.show{opacity:1;transform:none}
   .fade{animation:fade .4s ease both}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
@@ -74,211 +74,197 @@
 
 <div id="stage"><div id="device">
   <div id="screen"></div>
-  <div id="concierge" onclick="concierge()"><svg viewBox="0 0 24 24" fill="#C4A96B"><path d="M12 3C6.9 3 3 6.5 3 10.8c0 2.2 1.1 4.2 2.9 5.6L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5.1 0 9-3.5 9-7.8S17.1 3 12 3z"/></svg></div>
+  <div id="concierge" data-act="concierge"><svg viewBox="0 0 24 24" fill="#C4A96B"><path d="M12 3C6.9 3 3 6.5 3 10.8c0 2.2 1.1 4.2 2.9 5.6L5 21l4.4-2.2c.8.2 1.7.3 2.6.3 5.1 0 9-3.5 9-7.8S17.1 3 12 3z"/></svg></div>
   <div id="toast"></div>
   <div id="tabbar"></div>
 </div></div>
 
 <script>
 /* ---------- data (real catalogue) ---------- */
-const AIR={LHR:{city:'London',region:null},NCE:{city:'Nice',region:'French Riviera'},CEQ:{city:'Cannes',region:'French Riviera'},IBZ:{city:'Ibiza',region:'Ibiza'},OLB:{city:'Olbia',region:'Sardinia'},MXP:{city:'Milan',region:null},DXB:{city:'Dubai',region:'Dubai'},AUH:{city:'Abu Dhabi',region:'Dubai'},MLE:{city:'Malé',region:'Maldives'},MIA:{city:'Miami',region:null},LAS:{city:'Las Vegas',region:null},BCN:{city:'Barcelona',region:null},GVA:{city:'Geneva',region:null},KEF:{city:'Reykjavík',region:null},ATL:{city:'Augusta',region:null},JED:{city:'Jeddah',region:null},BAH:{city:'Manama',region:null}};
+const AIR={LHR:{city:'London',region:null},NCE:{city:'Nice',region:'French Riviera'},CEQ:{city:'Cannes',region:'French Riviera'},IBZ:{city:'Ibiza',region:'Ibiza'},OLB:{city:'Olbia',region:'Sardinia'},MXP:{city:'Milan',region:null},DXB:{city:'Dubai',region:'Dubai'},AUH:{city:'Abu Dhabi',region:'Dubai'},MLE:{city:'Male',region:'Maldives'},MIA:{city:'Miami',region:null},LAS:{city:'Las Vegas',region:null},BCN:{city:'Barcelona',region:null},GVA:{city:'Geneva',region:null},KEF:{city:'Reykjavik',region:null},ATL:{city:'Augusta',region:null}};
 const VESSELS=[
- {id:'v_oasis',name:'Oasis',builder:'Benetti',year:2019,len:45,guests:12,cabins:6,crew:9,region:'French Riviera',regions:['French Riviera','Amalfi Coast','Sardinia','Corsica'],price:'From €220,000 / week',amenities:['Beach club','Jacuzzi','Seabobs','Stabilisers','Wi-Fi'],desc:'A 45m Benetti built for slow Mediterranean summers — a sun-deck jacuzzi, a beach club that opens to the sea, and a crew of nine.'},
- {id:'v_riana',name:'Riana',builder:'Sanlorenzo',year:2021,len:38,guests:10,cabins:5,crew:7,region:'Ibiza',regions:['Ibiza','French Riviera','Sardinia'],price:'From €165,000 / week',amenities:['Jet skis','Paddleboards','Wi-Fi','Sun-deck bar'],desc:'A 38m Sanlorenzo with the pace of the Balearics in her — quick tenders, a long sun deck.'},
- {id:'v_bella_viii',name:'Bella VIII',builder:'Amels',year:2018,len:50,guests:12,cabins:6,crew:10,region:'Amalfi Coast',regions:['Amalfi Coast','French Riviera','Greece'],price:'From €285,000 / week',amenities:['Beach club','Spa','Jacuzzi','Seabobs','Wi-Fi'],desc:'The flagship of the Bella series — 50m of Amels steel, a full-beam owner’s deck, a spa over the water.'},
- {id:'v_bella',name:'Bella',builder:'Ferretti',year:2016,len:33,guests:8,cabins:4,crew:6,region:'French Riviera',regions:['French Riviera','Corsica'],price:'From €120,000 / week',amenities:['Jacuzzi','Paddleboards','Wi-Fi'],desc:'An intimate 33m Ferretti — the one for a close six, threading the calanques between Nice and Corsica.'},
- {id:'v_bella_iii',name:'Bella III',builder:'CRN',year:2020,len:42,guests:11,cabins:5,crew:8,region:'Sardinia',regions:['Sardinia','Corsica','Amalfi Coast'],price:'From €190,000 / week',amenities:['Beach club','Jacuzzi','Jet skis','Gym','Wi-Fi'],desc:'A 42m CRN with a beach club made for the Costa Smeralda — anchor off Porto Cervo.'},
- {id:'v_infinity',name:'Infinity',builder:'Lürssen',year:2022,len:60,guests:12,cabins:7,crew:13,region:'Dubai',regions:['Dubai','Oman'],price:'From €350,000 / week',amenities:['Beach club','Spa','Gym','Helipad','Seabobs','Wi-Fi'],desc:'Sixty metres of Lürssen for the Gulf — a helipad, a spa, a beach club onto the Arabian Sea.'},
- {id:'v_kona',name:'Kona',builder:'Heesen',year:2017,len:40,guests:10,cabins:5,crew:7,region:'Caribbean',regions:['Caribbean','Bahamas'],price:'From €175,000 / week',amenities:['Jacuzzi','Jet skis','Seabobs','Wi-Fi'],desc:'A 40m Heesen that chases winter across the Caribbean — St Barths for New Year, the Exumas when the crowds thin.'},
- {id:'v_caliente',name:'Caliente',builder:'Mangusta',year:2019,len:36,guests:10,cabins:5,crew:7,region:'Greece',regions:['Greece','Croatia','Montenegro','Turkey'],price:'From €150,000 / week',amenities:['Jet skis','Paddleboards','Jacuzzi','Wi-Fi'],desc:'A fast 36m Mangusta for the Ionian and Adriatic — Hydra to Hvar without losing a day.'}];
+ {id:'v_oasis',name:'Oasis',builder:'Benetti',year:2019,len:45,guests:12,cabins:6,crew:9,region:'French Riviera',regions:['French Riviera','Amalfi Coast','Sardinia','Corsica'],price:'From EUR 220,000 / week',amenities:['Beach club','Jacuzzi','Seabobs','Stabilisers','Wi-Fi'],desc:'A 45m Benetti built for slow Mediterranean summers - a sun-deck jacuzzi, a beach club that opens to the sea, and a crew of nine.'},
+ {id:'v_riana',name:'Riana',builder:'Sanlorenzo',year:2021,len:38,guests:10,cabins:5,crew:7,region:'Ibiza',regions:['Ibiza','French Riviera','Sardinia'],price:'From EUR 165,000 / week',amenities:['Jet skis','Paddleboards','Wi-Fi','Sun-deck bar'],desc:'A 38m Sanlorenzo with the pace of the Balearics in her - quick tenders, a long sun deck.'},
+ {id:'v_bella_viii',name:'Bella VIII',builder:'Amels',year:2018,len:50,guests:12,cabins:6,crew:10,region:'Amalfi Coast',regions:['Amalfi Coast','French Riviera','Greece'],price:'From EUR 285,000 / week',amenities:['Beach club','Spa','Jacuzzi','Seabobs','Wi-Fi'],desc:'The flagship of the Bella series - 50m of Amels steel, a full-beam owner deck, a spa over the water.'},
+ {id:'v_bella',name:'Bella',builder:'Ferretti',year:2016,len:33,guests:8,cabins:4,crew:6,region:'French Riviera',regions:['French Riviera','Corsica'],price:'From EUR 120,000 / week',amenities:['Jacuzzi','Paddleboards','Wi-Fi'],desc:'An intimate 33m Ferretti - the one for a close six, threading the calanques between Nice and Corsica.'},
+ {id:'v_bella_iii',name:'Bella III',builder:'CRN',year:2020,len:42,guests:11,cabins:5,crew:8,region:'Sardinia',regions:['Sardinia','Corsica','Amalfi Coast'],price:'From EUR 190,000 / week',amenities:['Beach club','Jacuzzi','Jet skis','Gym','Wi-Fi'],desc:'A 42m CRN with a beach club made for the Costa Smeralda - anchor off Porto Cervo.'},
+ {id:'v_infinity',name:'Infinity',builder:'Lurssen',year:2022,len:60,guests:12,cabins:7,crew:13,region:'Dubai',regions:['Dubai','Oman'],price:'From EUR 350,000 / week',amenities:['Beach club','Spa','Gym','Helipad','Seabobs','Wi-Fi'],desc:'Sixty metres of Lurssen for the Gulf - a helipad, a spa, a beach club onto the Arabian Sea.'},
+ {id:'v_kona',name:'Kona',builder:'Heesen',year:2017,len:40,guests:10,cabins:5,crew:7,region:'Caribbean',regions:['Caribbean','Bahamas'],price:'From EUR 175,000 / week',amenities:['Jacuzzi','Jet skis','Seabobs','Wi-Fi'],desc:'A 40m Heesen that chases winter across the Caribbean - St Barths for New Year, the Exumas when the crowds thin.'},
+ {id:'v_caliente',name:'Caliente',builder:'Mangusta',year:2019,len:36,guests:10,cabins:5,crew:7,region:'Greece',regions:['Greece','Croatia','Montenegro','Turkey'],price:'From EUR 150,000 / week',amenities:['Jet skis','Paddleboards','Jacuzzi','Wi-Fi'],desc:'A fast 36m Mangusta for the Ionian and Adriatic - Hydra to Hvar without losing a day.'}];
 const EVENTS=[
- {id:'e_monaco_gp',name:'Monaco Grand Prix',type:'f1',city:'Monaco',region:'French Riviera',air:['NCE','CEQ'],start:'2026-05-22',end:'2026-05-24',price:'From £28,000',inc:['Paddock Club access','Yacht berth in the harbour','Amber Lounge','Pit-lane walk'],social:'18 members attended in 2025',spots:4,desc:'The one that matters — hospitality from a yacht on the harbour, the grid a hundred metres away.'},
- {id:'e_italian_gp',name:'Italian Grand Prix',type:'f1',city:'Monza',region:null,air:['MXP'],start:'2026-09-04',end:'2026-09-06',price:'From £10,500',inc:['Paddock Club access','Tifosi grandstand','Pit-lane walk','Milan hospitality'],spots:4,desc:'The Temple of Speed — the tifosi, the podium under the trees.'},
- {id:'e_abudhabi_gp',name:'Abu Dhabi Grand Prix',type:'f1',city:'Abu Dhabi',region:'Dubai',air:['AUH','DXB'],start:'2026-12-04',end:'2026-12-06',price:'From £13,500',inc:['Paddock Club access','Yas Marina yacht berth','Pit-lane walk','After-race concerts'],social:'20 members attended in 2025',desc:'The season finale under the Yas Marina lights — a yacht in the harbour, the title on the line.'},
- {id:'e_british_gp',name:'British Grand Prix',type:'f1',city:'Silverstone',region:null,air:['LHR'],start:'2026-07-03',end:'2026-07-05',price:'From £8,900',inc:['Paddock Club access','Helicopter transfer','Pit-lane walk','Grandstand'],social:'22 members attended in 2025',desc:'Home race, home crowd — arrive by helicopter over the circuit.'},
- {id:'e_lasvegas_gp',name:'Las Vegas Grand Prix',type:'f1',city:'Las Vegas',region:null,air:['LAS'],start:'2026-11-19',end:'2026-11-21',price:'From £16,000',inc:['Skybox on the Strip','Paddock Club access','Pit-lane walk','Casino host'],spots:6,desc:'The Strip at midnight, closed for racing — the loudest weekend of the year.'},
- {id:'e_vineyard',name:'Vineyard Takeover',type:'lifestyle',cat:'incentive',city:'Saint-Tropez',region:'French Riviera',air:['NCE'],start:'2026-09-10',end:'2026-09-13',price:'By invitation',inc:['Private château stay','Harvest dinners','Sommelier tastings','Helicopter transfers'],spots:6,desc:'A château taken over for the harvest — long tables, older vintages, the Riviera below.'},
- {id:'e_dodgeball',name:'Dodgeball Rally 2026',type:'lifestyle',cat:'motorsport',city:'Monaco',region:'French Riviera',air:['NCE'],start:'2026-08-21',end:'2026-08-25',price:'From £14,000',inc:['Supercar entry','Route hotels','Checkpoint parties','Monaco finish'],social:'A GP Management original',desc:'A supercar rally across Europe that finishes on the Monaco harbour — five days, one grid.'},
- {id:'e_cannes',name:'Cannes Film Festival',type:'lifestyle',cat:'culture',city:'Cannes',region:'French Riviera',air:['CEQ','NCE'],start:'2026-05-12',end:'2026-05-23',price:'By invitation',inc:['Premiere access','Yacht mooring on the Croisette','Villa hospitality','After-parties'],desc:'The Croisette in May — a yacht off the Palais and a seat at the premieres.'},
- {id:'e_wimbledon',name:'Wimbledon',type:'lifestyle',cat:'sport',city:'London',region:null,air:['LHR'],start:'2026-06-29',end:'2026-07-12',price:'From £2,400',inc:['Centre Court debentures','Champagne lawn','Private dining','Player-side seating'],desc:'Strawberries, debenture seats, and the best fortnight in London tennis.'},
- {id:'e_artbasel',name:'Art Basel Miami',type:'lifestyle',cat:'culture',city:'Miami',region:null,air:['MIA'],start:'2026-12-03',end:'2026-12-06',price:'From £3,500',inc:['VIP preview access','Collector dinners','Gallery walk-throughs','Beach-house hospitality'],desc:'The art world descends on South Beach — VIP previews and the collector dinners after.'},
- {id:'e_dubaiwc',name:'Dubai World Cup',type:'lifestyle',cat:'sport',city:'Dubai',region:'Dubai',air:['DXB'],start:'2026-03-28',end:'2026-03-28',price:'From £2,200',inc:['Meydan hospitality','Trackside table','Fine dining','After-party'],desc:'The world’s richest race day, at Meydan under the Dubai skyline.'},
- {id:'e_iceland',name:'Icelandic Off-Roading',type:'lifestyle',cat:'adventure',city:'Reykjavík',region:null,air:['KEF'],start:'2026-08-14',end:'2026-08-18',price:'From £6,800',inc:['Modified 4x4 fleet','Glacier crossings','Private lodge','Northern-lights chase'],social:'A GP Management signature',desc:'Four days across glaciers and black sand in a modified 4x4 — a GPM signature.'}];
+ {id:'e_monaco_gp',name:'Monaco Grand Prix',type:'f1',city:'Monaco',region:'French Riviera',air:['NCE','CEQ'],start:'2026-05-22',end:'2026-05-24',price:'From GBP 28,000',inc:['Paddock Club access','Yacht berth in the harbour','Amber Lounge','Pit-lane walk'],social:'18 members attended in 2025',spots:4,desc:'The one that matters - hospitality from a yacht on the harbour, the grid a hundred metres away.'},
+ {id:'e_italian_gp',name:'Italian Grand Prix',type:'f1',city:'Monza',region:null,air:['MXP'],start:'2026-09-04',end:'2026-09-06',price:'From GBP 10,500',inc:['Paddock Club access','Tifosi grandstand','Pit-lane walk','Milan hospitality'],spots:4,desc:'The Temple of Speed - the tifosi, the podium under the trees.'},
+ {id:'e_abudhabi_gp',name:'Abu Dhabi Grand Prix',type:'f1',city:'Abu Dhabi',region:'Dubai',air:['AUH','DXB'],start:'2026-12-04',end:'2026-12-06',price:'From GBP 13,500',inc:['Paddock Club access','Yas Marina yacht berth','Pit-lane walk','After-race concerts'],social:'20 members attended in 2025',desc:'The season finale under the Yas Marina lights - a yacht in the harbour, the title on the line.'},
+ {id:'e_british_gp',name:'British Grand Prix',type:'f1',city:'Silverstone',region:null,air:['LHR'],start:'2026-07-03',end:'2026-07-05',price:'From GBP 8,900',inc:['Paddock Club access','Helicopter transfer','Pit-lane walk','Grandstand'],social:'22 members attended in 2025',desc:'Home race, home crowd - arrive by helicopter over the circuit.'},
+ {id:'e_lasvegas_gp',name:'Las Vegas Grand Prix',type:'f1',city:'Las Vegas',region:null,air:['LAS'],start:'2026-11-19',end:'2026-11-21',price:'From GBP 16,000',inc:['Skybox on the Strip','Paddock Club access','Pit-lane walk','Casino host'],spots:6,desc:'The Strip at midnight, closed for racing - the loudest weekend of the year.'},
+ {id:'e_vineyard',name:'Vineyard Takeover',type:'lifestyle',cat:'incentive',city:'Saint-Tropez',region:'French Riviera',air:['NCE'],start:'2026-09-10',end:'2026-09-13',price:'By invitation',inc:['Private chateau stay','Harvest dinners','Sommelier tastings','Helicopter transfers'],spots:6,desc:'A chateau taken over for the harvest - long tables, older vintages, the Riviera below.'},
+ {id:'e_dodgeball',name:'Dodgeball Rally 2026',type:'lifestyle',cat:'motorsport',city:'Monaco',region:'French Riviera',air:['NCE'],start:'2026-08-21',end:'2026-08-25',price:'From GBP 14,000',inc:['Supercar entry','Route hotels','Checkpoint parties','Monaco finish'],social:'A GP Management original',desc:'A supercar rally across Europe that finishes on the Monaco harbour - five days, one grid.'},
+ {id:'e_cannes',name:'Cannes Film Festival',type:'lifestyle',cat:'culture',city:'Cannes',region:'French Riviera',air:['CEQ','NCE'],start:'2026-05-12',end:'2026-05-23',price:'By invitation',inc:['Premiere access','Yacht mooring on the Croisette','Villa hospitality','After-parties'],desc:'The Croisette in May - a yacht off the Palais and a seat at the premieres.'},
+ {id:'e_wimbledon',name:'Wimbledon',type:'lifestyle',cat:'sport',city:'London',region:null,air:['LHR'],start:'2026-06-29',end:'2026-07-12',price:'From GBP 2,400',inc:['Centre Court debentures','Champagne lawn','Private dining','Player-side seating'],desc:'Strawberries, debenture seats, and the best fortnight in London tennis.'},
+ {id:'e_artbasel',name:'Art Basel Miami',type:'lifestyle',cat:'culture',city:'Miami',region:null,air:['MIA'],start:'2026-12-03',end:'2026-12-06',price:'From GBP 3,500',inc:['VIP preview access','Collector dinners','Gallery walk-throughs','Beach-house hospitality'],desc:'The art world descends on South Beach - VIP previews and the collector dinners after.'},
+ {id:'e_dubaiwc',name:'Dubai World Cup',type:'lifestyle',cat:'sport',city:'Dubai',region:'Dubai',air:['DXB'],start:'2026-03-28',end:'2026-03-28',price:'From GBP 2,200',inc:['Meydan hospitality','Trackside table','Fine dining','After-party'],desc:'The worlds richest race day, at Meydan under the Dubai skyline.'},
+ {id:'e_iceland',name:'Icelandic Off-Roading',type:'lifestyle',cat:'adventure',city:'Reykjavik',region:null,air:['KEF'],start:'2026-08-14',end:'2026-08-18',price:'From GBP 6,800',inc:['Modified 4x4 fleet','Glacier crossings','Private lodge','Northern-lights chase'],social:'A GP Management signature',desc:'Four days across glaciers and black sand in a modified 4x4 - a GPM signature.'}];
 const ROUTES={NCE:['Super Midsize',110,16000],IBZ:['Super Midsize',150,18000],MXP:['Midsize',100,12000],MLE:['Heavy',265,34000],OLB:['Light',55,7500],AUH:['Ultra Long Range',470,52000],LAS:['Ultra Long Range',640,78000],MIA:['Heavy',480,60000]};
 const CLASSES=[['Light Jet','Phenom 300',7,6000],['Midsize Jet','Citation XLS+',8,8500],['Super Midsize Jet','Challenger 350',9,11000],['Heavy Jet','Gulfstream G450',13,18000],['Ultra Long Range','Gulfstream G650ER',16,40000]];
 const REGION_GROUPS={Mediterranean:['French Riviera','Ibiza','Amalfi Coast','Sardinia','Corsica','Greece','Croatia','Montenegro','Turkey'],Caribbean:['Caribbean','Bahamas'],'Middle East':['Dubai','Oman'],'Indian Ocean':['Maldives']};
 
 /* ---------- helpers ---------- */
-const $=s=>document.getElementById(s);
+const $=function(s){return document.getElementById(s)};
+const MID=' · ', DASH='–', GBP='£', EUR='€';
+function money(n){return GBP+n.toLocaleString('en-GB')}
+function fixSym(s){return s.replace(/GBP /g,GBP).replace(/EUR /g,EUR)}
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function dateRange(a,b){const x=new Date(a),y=new Date(b);const mx=MON[x.getUTCMonth()],my=MON[y.getUTCMonth()];if(a===b)return x.getUTCDate()+' '+mx;if(x.getUTCMonth()===y.getUTCMonth())return x.getUTCDate()+'–'+y.getUTCDate()+' '+mx;return x.getUTCDate()+' '+mx+' – '+y.getUTCDate()+' '+my;}
-function money(n){return '£'+n.toLocaleString('en-GB');}
-function posterClass(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;return ['','2','3','4'][h%4];}
-function poster(seed,h,inner){return '<div class="poster p'+posterClass(seed)+'" style="height:'+h+'px"><div class="scrim"></div>'+(inner||'')+'</div>';}
-const vessel=id=>VESSELS.find(v=>v.id===id), event=id=>EVENTS.find(e=>e.id===id);
-function within(d,s,e){const t=Date.parse(d),W=3*864e5;return t>=Date.parse(s)-W&&t<=Date.parse(e)+W;}
-function quotes(dest,pax){const r=ROUTES[dest]||['Super Midsize',120,15000];const t=r[1];return CLASSES.filter(c=>c[2]>=pax).map(c=>({cls:c[0],ex:c[1],pax:c[2],time:t,price:Math.round(c[3]*t/100/500)*500}));}
-function csJet(dest,date){const ev=EVENTS.filter(e=>e.air.includes(dest)&&within(date,e.start,e.end));const reg=(AIR[dest]||{}).region;const ve=reg?VESSELS.filter(v=>v.regions.includes(reg)).slice(0,3):[];return{ev,ve};}
-function csEvent(e){const ve=e.region?VESSELS.filter(v=>v.regions.includes(e.region)).slice(0,3):[];return{ve,jet:e.air[0]};}
-function csVessel(v){return EVENTS.filter(e=>e.region&&v.regions.includes(e.region));}
+function dateRange(a,b){var x=new Date(a),y=new Date(b);var mx=MON[x.getUTCMonth()],my=MON[y.getUTCMonth()];if(a===b)return x.getUTCDate()+' '+mx;if(x.getUTCMonth()===y.getUTCMonth())return x.getUTCDate()+DASH+y.getUTCDate()+' '+mx;return x.getUTCDate()+' '+mx+' '+DASH+' '+y.getUTCDate()+' '+my}
+function posterClass(seed){var h=0;for(var i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;return ['','p2','p3','p4'][h%4]}
+function poster(seed,h,inner){return '<div class="poster '+posterClass(seed)+'" style="height:'+h+'px"><div class="scrim"></div>'+(inner||'')+'</div>'}
+function vessel(id){for(var i=0;i<VESSELS.length;i++)if(VESSELS[i].id===id)return VESSELS[i]}
+function event(id){for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].id===id)return EVENTS[i]}
+function within(d,s,e){var t=Date.parse(d),W=3*864e5;return t>=Date.parse(s)-W&&t<=Date.parse(e)+W}
+function quotes(dest,pax){var r=ROUTES[dest]||['Super Midsize',120,15000];var t=r[1];return CLASSES.filter(function(c){return c[2]>=pax}).map(function(c){return {cls:c[0],ex:c[1],pax:c[2],time:t,price:Math.round(c[3]*t/100/500)*500}})}
+function csJet(dest,date){var ev=EVENTS.filter(function(e){return e.air.indexOf(dest)>=0&&within(date,e.start,e.end)});var reg=(AIR[dest]||{}).region;var ve=reg?VESSELS.filter(function(v){return v.regions.indexOf(reg)>=0}).slice(0,3):[];return {ev:ev,ve:ve}}
+function csEvent(e){var ve=e.region?VESSELS.filter(function(v){return v.regions.indexOf(e.region)>=0}).slice(0,3):[];return {ve:ve,jet:e.air[0]}}
+function csVessel(v){return EVENTS.filter(function(e){return e.region&&v.regions.indexOf(e.region)>=0})}
 
-/* ---------- state + nav ---------- */
-let TAB='home', OVERLAY=null;
-const TABS=[['home','Home','M4 11l8-6 8 6 M6 10v9h12v-9'],['jets','Jets','M2 16l20-7-9 12-2-6-9 1z'],['yachts','Yachts','M4 15h16l-2 4H6z M12 3v12M12 5l6 4'],['events','Events','M5 3v18M5 4h13l-2 4 2 4H5'],['trips','Trips','']];
-let jetDest='NCE', jetPax=4, jetDate='2026-09-11', yachtGroup='All', evCat='all';
+/* ---------- state ---------- */
+var TAB='home', OVERLAY=null;
+var jetDest='NCE', jetPax=4, jetDate='2026-09-11', yachtGroup='All', evCat='all';
+var TABS=[['home','Home','M4 11l8-6 8 6 M6 10v9h12v-9'],['jets','Jets','M2 16l20-7-9 12-2-6-9 1z'],['yachts','Yachts','M4 15h16l-2 4H6z M12 3v12M12 5l6 4'],['events','Events','M5 3v18M5 4h13l-2 4 2 4H5'],['trips','Trips','SUITCASE']];
 
+function go(tab){OVERLAY=null;TAB=tab;render();$('screen').scrollTop=0}
+function open(o){OVERLAY=o;render();$('screen').scrollTop=0}
+function back(){OVERLAY=null;render()}
+function enquire(s){open({t:'enquiry',s:s})}
+function sendReq(){open({t:'confirm'})}
+var toastT;
+function toast(m){var t=$('toast');t.textContent=m;t.className='show';clearTimeout(toastT);toastT=setTimeout(function(){t.className=''},1800)}
+function concierge(){toast('Opens WhatsApp to your concierge')}
+
+/* ---------- event delegation (robust on iOS) ---------- */
+document.addEventListener('click',function(e){
+  var el=e.target.closest?e.target.closest('[data-act]'):null;
+  if(!el)return;
+  var a=el.getAttribute('data-act'), arg=el.getAttribute('data-arg');
+  if(a==='go')go(arg);
+  else if(a==='open')open({t:el.getAttribute('data-t'),id:arg});
+  else if(a==='back')back();
+  else if(a==='enquire')enquire(arg);
+  else if(a==='sendreq')sendReq();
+  else if(a==='concierge')concierge();
+  else if(a==='toast')toast(arg);
+  else if(a==='setdest'){jetDest=arg;render()}
+  else if(a==='setgroup'){yachtGroup=arg;render()}
+  else if(a==='setcat'){evCat=arg;render()}
+  else if(a==='pax'){jetPax=Math.max(1,jetPax+parseInt(arg,10));render()}
+});
+
+/* ---------- render ---------- */
+function tabIco(t){
+  if(t[2]==='SUITCASE')return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2"/></svg>';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="'+t[2]+'"/></svg>';
+}
 function renderTabs(){
-  $('tabbar').innerHTML=TABS.map(t=>`<div class="tab ${TAB===t[0]&&!OVERLAY?'on':''}" onclick="go('${t[0]}')">
-    ${t[0]==='trips'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="'+t[2]+'"/></svg>'}
-    <span>${t[1]}</span></div>`).join('');
+  $('tabbar').innerHTML=TABS.map(function(t){
+    var on=(TAB===t[0]&&!OVERLAY)?' on':'';
+    return '<div class="tab'+on+'" data-act="go" data-arg="'+t[0]+'"><span class="ico">'+tabIco(t)+'</span><span>'+t[1]+'</span></div>';
+  }).join('');
 }
-function go(tab){OVERLAY=null;TAB=tab;render();window.scrollTo?.(0,0);$('screen').scrollTop=0;}
-function open(o){OVERLAY=o;render();$('screen').scrollTop=0;}
-function back(){OVERLAY=null;render();}
 function render(){
-  $('concierge').style.display=OVERLAY&&OVERLAY.t==='enquiry'?'none':'flex';
-  let h='';
-  if(OVERLAY){ h=OVERLAY.t==='vessel'?vesselScreen(OVERLAY.id):OVERLAY.t==='event'?eventScreen(OVERLAY.id):OVERLAY.t==='enquiry'?enquiryScreen(OVERLAY.s):confirmScreen(); }
-  else { h=TAB==='home'?homeScreen():TAB==='jets'?jetsScreen():TAB==='yachts'?yachtsScreen():TAB==='events'?eventsScreen():tripsScreen(); }
-  const s=$('screen');s.innerHTML='<div class="fade">'+h+'</div>';renderTabs();
+  $('concierge').style.display=(OVERLAY&&OVERLAY.t==='enquiry')?'none':'flex';
+  var h;
+  if(OVERLAY){h=OVERLAY.t==='vessel'?vesselScreen(OVERLAY.id):OVERLAY.t==='event'?eventScreen(OVERLAY.id):OVERLAY.t==='enquiry'?enquiryScreen(OVERLAY.s):confirmScreen()}
+  else{h=TAB==='home'?homeScreen():TAB==='jets'?jetsScreen():TAB==='yachts'?yachtsScreen():TAB==='events'?eventsScreen():tripsScreen()}
+  $('screen').innerHTML='<div class="fade">'+h+'</div>';
+  renderTabs();
 }
 
-/* ---------- screens ---------- */
-function eyebrow(t){return '<div class="eyebrow">'+t+'</div>';}
-function upcoming(){const n=Date.now();return EVENTS.filter(e=>Date.parse(e.start)>=n).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));}
+function eyebrow(t){return '<div class="eyebrow">'+t+'</div>'}
+function upcoming(){var n=Date.now();return EVENTS.filter(function(e){return Date.parse(e.start)>=n}).sort(function(a,b){return Date.parse(a.start)-Date.parse(b.start)})}
+function editorial(t,id,pill,title,sub){return '<div data-act="open" data-t="'+t+'" data-arg="'+id+'" style="margin-bottom:20px">'+poster(id,300,'<div class="on"><span class="pill">'+pill+'</span><div class="h2" style="margin-top:8px">'+title+'</div><div class="lab2">'+sub+'</div></div>')+'</div>'}
 
-function homeScreen(){const up=upcoming();const fv=VESSELS[0];
-  return poster('home',560,`
-    <div style="position:absolute;top:16px;left:20px">${eyebrow('The Happiness Group')}</div>
-    <div class="on" style="bottom:104px"><div class="hero">Happiness</div><div class="body" style="margin-top:8px">Yachts, jets, and the moments in between — arranged in two taps.</div></div>
-    <div class="on" style="bottom:28px"><div class="tap" onclick="go('jets')" style="display:flex;gap:12px;align-items:center;background:var(--surface);border:.5px solid var(--border);border-radius:999px;padding:15px 18px;color:var(--text-3);font-size:15px">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A8880" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>Where are you going?</div></div>`)
-  + `<div class="pad" style="padding-bottom:100px"><div class="cap" style="margin:24px 0 16px">Curated this season</div>
-    ${up[0]?editorial(up[0].id,'event',up[0].type==='f1'?'Formula 1':'Experience',up[0].name,up[0].city+' · '+dateRange(up[0].start,up[0].end)):''}
-    ${editorial(fv.id,'vessel','Yacht',fv.name,fv.len+'m · '+fv.region+' · '+fv.price)}
-    ${up[1]?editorial(up[1].id,'event',up[1].type==='f1'?'Formula 1':'Experience',up[1].name,up[1].city+' · '+dateRange(up[1].start,up[1].end)):''}
-  </div>`;
+function homeScreen(){var up=upcoming();var fv=VESSELS[0];var out=
+  poster('home',560,
+   '<div style="position:absolute;top:16px;left:20px">'+eyebrow('The Happiness Group')+'</div>'+
+   '<div class="on" style="bottom:104px"><div class="hero">Happiness</div><div class="body" style="margin-top:8px">Yachts, jets, and the moments in between - arranged in two taps.</div></div>'+
+   '<div class="on" style="bottom:28px"><div data-act="go" data-arg="jets" style="display:flex;gap:12px;align-items:center;background:var(--surface);border:.5px solid var(--border);border-radius:999px;padding:15px 18px;color:var(--text-3);font-size:15px"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A8880" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>Where are you going?</div></div>');
+  out+='<div class="pad" style="padding-bottom:100px"><div class="cap" style="margin:24px 0 16px">Curated this season</div>';
+  if(up[0])out+=editorial('event',up[0].id,up[0].type==='f1'?'Formula 1':'Experience',up[0].name,up[0].city+MID+dateRange(up[0].start,up[0].end));
+  out+=editorial('vessel',fv.id,'Yacht',fv.name,fv.len+'m'+MID+fv.region+MID+fixSym(fv.price));
+  if(up[1])out+=editorial('event',up[1].id,up[1].type==='f1'?'Formula 1':'Experience',up[1].name,up[1].city+MID+dateRange(up[1].start,up[1].end));
+  return out+'</div>';
 }
-function editorial(id,t,pill,title,sub){return `<div class="tap" style="margin-bottom:20px" onclick="open({t:'${t}',id:'${id}'})">${poster(id,300,`<div class="on"><span class="pill">${pill}</span><div class="h2" style="margin-top:8px">${title}</div><div class="lab2">${sub}</div></div>`)}</div>`;}
-
-function vesselCard(v){return `<div class="tap card" style="margin-bottom:16px" onclick="open({t:'vessel',id:'${v.id}'})">
-  ${poster(v.id,200,`<div class="on"><span class="pill">Yacht</span><div class="h3" style="margin-top:8px;font-size:23px">${v.name}</div><div class="lab2">${v.len}m · ${v.guests} guests · ${v.region}</div></div>`)}
-  <div class="cardp row"><span class="gold label">${v.price}</span><span class="cap">View →</span></div></div>`;}
-function eventCard(e){const k=e.type==='f1'?'Formula 1':'Experience';return `<div class="tap card" style="margin-bottom:16px" onclick="open({t:'event',id:'${e.id}'})">
-  ${poster(e.id,200,`<div class="on"><div style="display:flex;gap:8px;align-items:center"><span class="pill">${k}</span>${e.spots?'<span class="chip pend">'+e.spots+' left</span>':''}</div><div class="h3" style="margin-top:8px;font-size:23px">${e.name}</div><div class="lab2">${e.city} · ${dateRange(e.start,e.end)}</div></div>`)}
-  <div class="cardp row"><span class="gold label">${e.price}</span>${e.social?'<span class="cap">'+e.social+'</span>':''}</div></div>`;}
-function miniCard(o){return `<div class="tap card" style="min-width:210px" onclick="open(${o.open})">${poster(o.seed,120,'')}<div class="cardp" style="padding:12px"><div class="label">${o.title}</div><div class="cap" style="letter-spacing:.04em;margin-top:3px">${o.sub}</div></div></div>`;}
+function vesselCard(v){return '<div data-act="open" data-t="vessel" data-arg="'+v.id+'" class="card" style="margin-bottom:16px">'+
+  poster(v.id,200,'<div class="on"><span class="pill">Yacht</span><div class="h3" style="margin-top:8px;font-size:23px">'+v.name+'</div><div class="lab2">'+v.len+'m'+MID+v.guests+' guests'+MID+v.region+'</div></div>')+
+  '<div class="cardp row"><span class="gold label">'+fixSym(v.price)+'</span><span class="cap">View</span></div></div>'}
+function eventCard(e){var k=e.type==='f1'?'Formula 1':'Experience';return '<div data-act="open" data-t="event" data-arg="'+e.id+'" class="card" style="margin-bottom:16px">'+
+  poster(e.id,200,'<div class="on"><div style="display:flex;gap:8px;align-items:center"><span class="pill">'+k+'</span>'+(e.spots?'<span class="chip pend">'+e.spots+' left</span>':'')+'</div><div class="h3" style="margin-top:8px;font-size:23px">'+e.name+'</div><div class="lab2">'+e.city+MID+dateRange(e.start,e.end)+'</div></div>')+
+  '<div class="cardp row"><span class="gold label">'+fixSym(e.price)+'</span>'+(e.social?'<span class="cap">'+e.social+'</span>':'')+'</div></div>'}
+function miniCard(t,id,title,sub,seed){return '<div data-act="open" data-t="'+t+'" data-arg="'+id+'" class="card" style="min-width:210px">'+poster(seed,120,'')+'<div class="cardp" style="padding:12px"><div class="label">'+title+'</div><div class="cap" style="letter-spacing:.04em;margin-top:3px">'+sub+'</div></div></div>'}
 
 function jetsScreen(){
-  const dests=['NCE','IBZ','MXP','MLE','AUH','LAS'];
-  const qs=quotes(jetDest,jetPax), cs=csJet(jetDest,jetDate);
-  return `<div class="pad safe" style="padding-bottom:110px">
-   <div class="col" style="gap:5px;margin-bottom:20px">${eyebrow('YourSky')}<div class="h1">Private Jets</div></div>
-   <div class="card cardp col" style="gap:16px;margin-bottom:24px">
-    <div class="col" style="gap:8px"><div class="cap">From</div><div class="chipbtn on" style="align-self:flex-start">London · LHR</div></div>
-    <div class="col" style="gap:8px"><div class="cap">To</div><div class="hscroll">${dests.map(d=>`<div class="chipbtn ${d===jetDest?'on':''}" onclick="jetDest='${d}';render()">${(AIR[d].city)} · ${d}</div>`).join('')}</div></div>
-    <div class="divider"></div>
-    <div class="row"><div class="cap">Guests</div><div style="display:flex;gap:14px;align-items:center">
-      <div class="chipbtn" onclick="jetPax=Math.max(1,jetPax-1);render()">–</div><span class="h3">${jetPax}</span><div class="chipbtn" onclick="jetPax++;render()">+</div></div></div>
-   </div>
-   <div class="cap" style="margin-bottom:6px">Indicative quotes</div>
-   <div class="lab2" style="font-size:12px;margin-bottom:14px">Indicative pricing — your concierge confirms the live quote.</div>
-   ${qs.map(q=>`<div class="card cardp" style="margin-bottom:12px"><div class="row" style="align-items:flex-start">
-      <div class="col" style="gap:3px"><div class="h3">${q.cls}</div><div class="lab2">${q.ex}</div><div class="cap" style="letter-spacing:.05em">${Math.floor(q.time/60)}h ${q.time%60}m · up to ${q.pax}</div></div>
-      <div class="col" style="align-items:flex-end"><div class="cap">from</div><div class="h3 gold">${money(q.price)}</div></div></div>
-      <div class="divider" style="margin:14px 0"></div>
-      <div style="display:flex;gap:12px"><div class="cta ghost" style="flex:1" onclick="toast('Added to your trip')">Add to Trip</div><div class="cta" style="flex:1" onclick="enquire('Jet · LHR → ${jetDest} · ${q.cls}')">Request</div></div></div>`).join('')}
-   ${cs.ev.length?`<div style="margin-top:12px">${cs.ev.map(e=>`<div class="banner" style="margin-bottom:12px" onclick="open({t:'event',id:'${e.id}'})">
-      <div style="display:flex;gap:8px;align-items:center;margin-bottom:7px"><svg viewBox="0 0 24 24" width="15" height="15" fill="#C4A96B"><path d="M12 2l1.6 4.8L18 8l-4.4 1.2L12 14l-1.6-4.8L6 8l4.4-1.2z"/></svg><span class="eyebrow" style="color:var(--gold-warm)">Available your dates</span></div>
-      <div class="h3">${e.name}</div><div class="lab2">${e.spots?e.spots+' places remaining · ':''}${e.inc[0]}, ${(e.inc[1]||'').toLowerCase()}</div></div>`).join('')}</div>`:''}
-   ${cs.ve.length?`<div style="margin-top:8px"><div class="cap" style="margin-bottom:12px">Yachts in the region</div><div class="hscroll">${cs.ve.map(v=>miniCard({seed:v.id,title:v.name,sub:v.len+'m · '+v.region,open:`{t:'vessel',id:'${v.id}'}`})).join('')}</div></div>`:''}
-   <div class="cta ghost" style="margin-top:24px" onclick="enquire('Jet · LHR → ${jetDest}')">No live quotes? Request manually</div>
-  </div>`;
+  var dests=['NCE','IBZ','MXP','MLE','AUH','LAS'];
+  var qs=quotes(jetDest,jetPax), cs=csJet(jetDest,jetDate);
+  var out='<div class="pad safe" style="padding-bottom:110px"><div class="col" style="gap:5px;margin-bottom:20px">'+eyebrow('YourSky')+'<div class="h1">Private Jets</div></div>';
+  out+='<div class="card cardp col" style="gap:16px;margin-bottom:24px"><div class="col" style="gap:8px"><div class="cap">From</div><div class="chipbtn on" style="align-self:flex-start">London'+MID+'LHR</div></div>';
+  out+='<div class="col" style="gap:8px"><div class="cap">To</div><div class="hscroll">'+dests.map(function(d){return '<div class="chipbtn'+(d===jetDest?' on':'')+'" data-act="setdest" data-arg="'+d+'">'+AIR[d].city+MID+d+'</div>'}).join('')+'</div></div>';
+  out+='<div class="divider"></div><div class="row"><div class="cap">Guests</div><div style="display:flex;gap:14px;align-items:center"><div class="chipbtn" data-act="pax" data-arg="-1">-</div><span class="h3">'+jetPax+'</span><div class="chipbtn" data-act="pax" data-arg="1">+</div></div></div></div>';
+  out+='<div class="cap" style="margin-bottom:6px">Indicative quotes</div><div class="lab2" style="font-size:12px;margin-bottom:14px">Indicative pricing - your concierge confirms the live quote.</div>';
+  out+=qs.map(function(q){return '<div class="card cardp" style="margin-bottom:12px"><div class="row" style="align-items:flex-start"><div class="col" style="gap:3px"><div class="h3">'+q.cls+'</div><div class="lab2">'+q.ex+'</div><div class="cap" style="letter-spacing:.05em">'+Math.floor(q.time/60)+'h '+(q.time%60)+'m'+MID+'up to '+q.pax+'</div></div><div class="col" style="align-items:flex-end"><div class="cap">from</div><div class="h3 gold">'+money(q.price)+'</div></div></div><div class="divider" style="margin:14px 0"></div><div style="display:flex;gap:12px"><div class="cta ghost" style="flex:1" data-act="toast" data-arg="Added to your trip">Add to Trip</div><div class="cta" style="flex:1" data-act="enquire" data-arg="Jet'+MID+'LHR - '+jetDest+MID+q.cls+'">Request</div></div></div>'}).join('');
+  if(cs.ev.length)out+='<div style="margin-top:12px">'+cs.ev.map(function(e){return '<div class="banner" data-act="open" data-t="event" data-arg="'+e.id+'" style="margin-bottom:12px"><div style="display:flex;gap:8px;align-items:center;margin-bottom:7px"><svg viewBox="0 0 24 24" width="15" height="15" fill="#C4A96B"><path d="M12 2l1.6 4.8L18 8l-4.4 1.2L12 14l-1.6-4.8L6 8l4.4-1.2z"/></svg><span class="eyebrow" style="color:var(--gold-warm)">Available your dates</span></div><div class="h3">'+e.name+'</div><div class="lab2">'+(e.spots?e.spots+' places remaining'+MID:'')+e.inc[0]+'</div></div>'}).join('')+'</div>';
+  if(cs.ve.length)out+='<div style="margin-top:8px"><div class="cap" style="margin-bottom:12px">Yachts in the region</div><div class="hscroll">'+cs.ve.map(function(v){return miniCard('vessel',v.id,v.name,v.len+'m'+MID+v.region,v.id)}).join('')+'</div></div>';
+  out+='<div class="cta ghost" style="margin-top:24px" data-act="enquire" data-arg="Jet'+MID+'LHR - '+jetDest+'">No live quotes? Request manually</div></div>';
+  return out;
 }
-
 function yachtsScreen(){
-  const groups=['All','Mediterranean','Caribbean','Middle East','Indian Ocean'];
-  const list=yachtGroup==='All'?VESSELS:VESSELS.filter(v=>v.regions.some(r=>(REGION_GROUPS[yachtGroup]||[]).includes(r)));
-  return `<div class="pad safe" style="padding-bottom:110px">
-   <div class="col" style="gap:5px;margin-bottom:18px">${eyebrow('My Ocean')}<div class="h1">The Fleet</div></div>
-   <div class="hscroll" style="margin-bottom:18px">${groups.map(g=>`<div class="chipbtn ${g===yachtGroup?'on':''}" onclick="yachtGroup='${g}';render()">${g}</div>`).join('')}</div>
-   ${list.map(vesselCard).join('')}</div>`;
+  var groups=['All','Mediterranean','Caribbean','Middle East','Indian Ocean'];
+  var list=yachtGroup==='All'?VESSELS:VESSELS.filter(function(v){return v.regions.some(function(r){return (REGION_GROUPS[yachtGroup]||[]).indexOf(r)>=0})});
+  var out='<div class="pad safe" style="padding-bottom:110px"><div class="col" style="gap:5px;margin-bottom:18px">'+eyebrow('My Ocean')+'<div class="h1">The Fleet</div></div>';
+  out+='<div class="hscroll" style="margin-bottom:18px">'+groups.map(function(g){return '<div class="chipbtn'+(g===yachtGroup?' on':'')+'" data-act="setgroup" data-arg="'+g+'">'+g+'</div>'}).join('')+'</div>';
+  return out+list.map(vesselCard).join('')+'</div>';
 }
-
 function eventsScreen(){
-  const cats=['all','motorsport','gala','adventure','sport','culture','incentive'];
-  const f1=EVENTS.filter(e=>e.type==='f1').sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
-  const exp=EVENTS.filter(e=>e.type==='lifestyle'&&(evCat==='all'||e.cat===evCat)).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));
-  return `<div class="pad safe" style="padding-bottom:110px">
-   <div class="col" style="gap:5px;margin-bottom:18px">${eyebrow('GP Management')}<div class="h1">Events</div></div>
-   <div class="cap" style="margin-bottom:14px">F1 Calendar</div>${f1.map(eventCard).join('')}
-   <div class="cap" style="margin:22px 0 14px">Experiences</div>
-   <div class="hscroll" style="margin-bottom:16px">${cats.map(c=>`<div class="chipbtn ${c===evCat?'on':''}" style="text-transform:capitalize" onclick="evCat='${c}';render()">${c}</div>`).join('')}</div>
-   ${exp.map(eventCard).join('')}</div>`;
+  var cats=['all','motorsport','gala','adventure','sport','culture','incentive'];
+  var byd=function(a,b){return Date.parse(a.start)-Date.parse(b.start)};
+  var f1=EVENTS.filter(function(e){return e.type==='f1'}).sort(byd);
+  var exp=EVENTS.filter(function(e){return e.type==='lifestyle'&&(evCat==='all'||e.cat===evCat)}).sort(byd);
+  var out='<div class="pad safe" style="padding-bottom:110px"><div class="col" style="gap:5px;margin-bottom:18px">'+eyebrow('GP Management')+'<div class="h1">Events</div></div>';
+  out+='<div class="cap" style="margin-bottom:14px">F1 Calendar</div>'+f1.map(eventCard).join('');
+  out+='<div class="cap" style="margin:22px 0 14px">Experiences</div><div class="hscroll" style="margin-bottom:16px">'+cats.map(function(c){return '<div class="chipbtn'+(c===evCat?' on':'')+'" style="text-transform:capitalize" data-act="setcat" data-arg="'+c+'">'+c+'</div>'}).join('')+'</div>';
+  return out+exp.map(eventCard).join('')+'</div>';
 }
-
 function tripsScreen(){
-  return `<div class="pad safe" style="padding-bottom:110px">
-   <div class="col" style="gap:5px;margin-bottom:18px">${eyebrow('Your World')}<div class="h1">My Trips</div></div>
-   <div class="cap" style="margin-bottom:14px">Upcoming</div>
-   <div class="card cardp col" style="gap:14px;margin-bottom:20px"><div class="col" style="gap:6px"><div class="h2">Italian Grand Prix</div><div class="lab2">Monza · 4–6 Sep</div></div>
-     <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip ok">Jet ✓</span><span class="chip pend">Event pending</span><span class="chip pend">Yacht pending</span></div></div>
-   <div class="cap" style="margin-bottom:14px">Past</div>
-   <div class="card" style="margin-bottom:16px">${poster('t_riviera',160,`<div class="on"><div class="h3">Riviera Summer</div><div class="lab2">French Riviera · 20–27 Jun</div></div>`)}
-    <div class="cardp col" style="gap:10px"><div class="cap">Documents</div>
-     <div class="row"><span class="lab2">Charter Agreement — Oasis</span><span class="cap">contract</span></div>
-     <div class="row"><span class="lab2">Itinerary — Riviera Summer</span><span class="cap">itinerary</span></div>
-     <div class="divider" style="margin:6px 0"></div><div class="cta ghost" onclick="toast('Loaded into Trip Builder')">Book again</div></div></div></div>`;
+  return '<div class="pad safe" style="padding-bottom:110px"><div class="col" style="gap:5px;margin-bottom:18px">'+eyebrow('Your World')+'<div class="h1">My Trips</div></div>'+
+   '<div class="cap" style="margin-bottom:14px">Upcoming</div><div class="card cardp col" style="gap:14px;margin-bottom:20px"><div class="col" style="gap:6px"><div class="h2">Italian Grand Prix</div><div class="lab2">Monza'+MID+'4'+DASH+'6 Sep</div></div><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip ok">Jet OK</span><span class="chip pend">Event pending</span><span class="chip pend">Yacht pending</span></div></div>'+
+   '<div class="cap" style="margin-bottom:14px">Past</div><div class="card" style="margin-bottom:16px">'+poster('t_riviera',160,'<div class="on"><div class="h3">Riviera Summer</div><div class="lab2">French Riviera'+MID+'20'+DASH+'27 Jun</div></div>')+'<div class="cardp col" style="gap:10px"><div class="cap">Documents</div><div class="row"><span class="lab2">Charter Agreement - Oasis</span><span class="cap">contract</span></div><div class="row"><span class="lab2">Itinerary - Riviera Summer</span><span class="cap">itinerary</span></div><div class="divider" style="margin:6px 0"></div><div class="cta ghost" data-act="toast" data-arg="Loaded into Trip Builder">Book again</div></div></div></div>';
 }
-
-function spec(l,v){return `<div style="width:33%;margin-bottom:16px"><div class="cap" style="letter-spacing:.12em">${l}</div><div class="label" style="margin-top:4px">${v}</div></div>`;}
-function vesselScreen(id){const v=vessel(id);const ev=csVessel(v);
-  return `<div class="back" onclick="back()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#F0EDE8" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></div>
-   ${poster(v.id,420,`<div class="on"><span class="pill">Yacht</span><div class="hero" style="font-size:44px;margin-top:8px">${v.name}</div><div class="lab2">${v.len}m · ${v.guests} guests · ${v.region}</div></div>`)}
-   <div class="pad" style="padding-bottom:60px"><div class="body" style="margin:8px 0 24px">${v.desc}</div>
-    <div class="card cardp"><div style="display:flex;flex-wrap:wrap">${spec('LENGTH',v.len+' m')}${spec('GUESTS',v.guests)}${spec('CABINS',v.cabins)}${spec('CREW',v.crew)}${spec('BUILDER',v.builder)}${spec('YEAR',v.year)}</div>
-     <div class="divider" style="margin-bottom:14px"></div><div class="cap" style="margin-bottom:8px">On board</div><div class="lab2">${v.amenities.join('  ·  ')}</div></div>
-    <div class="col" style="gap:3px;margin:24px 0"><div class="cap">From</div><div class="h2 gold">${v.price}</div></div>
-    <div class="cta" onclick="enquire('Yacht · ${v.name}')">Request Charter</div>
-    ${ev.length?`<div style="margin-top:24px"><div class="cap" style="margin-bottom:12px">Experiences near this charter</div><div class="hscroll">${ev.map(e=>miniCard({seed:e.id,title:e.name,sub:e.city+' · '+dateRange(e.start,e.end),open:`{t:'event',id:'${e.id}'}`})).join('')}</div></div>`:''}
-   </div>`;
+function spec(l,v){return '<div style="width:33%;margin-bottom:16px"><div class="cap" style="letter-spacing:.12em">'+l+'</div><div class="label" style="margin-top:4px">'+v+'</div></div>'}
+function backBtn(){return '<div class="back" data-act="back"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#F0EDE8" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></div>'}
+function vesselScreen(id){var v=vessel(id);var ev=csVessel(v);
+  var out=backBtn()+poster(v.id,420,'<div class="on"><span class="pill">Yacht</span><div class="hero" style="font-size:44px;margin-top:8px">'+v.name+'</div><div class="lab2">'+v.len+'m'+MID+v.guests+' guests'+MID+v.region+'</div></div>');
+  out+='<div class="pad" style="padding-bottom:60px"><div class="body" style="margin:8px 0 24px">'+v.desc+'</div>';
+  out+='<div class="card cardp"><div style="display:flex;flex-wrap:wrap">'+spec('LENGTH',v.len+' m')+spec('GUESTS',v.guests)+spec('CABINS',v.cabins)+spec('CREW',v.crew)+spec('BUILDER',v.builder)+spec('YEAR',v.year)+'</div><div class="divider" style="margin-bottom:14px"></div><div class="cap" style="margin-bottom:8px">On board</div><div class="lab2">'+v.amenities.join(MID)+'</div></div>';
+  out+='<div class="col" style="gap:3px;margin:24px 0"><div class="cap">From</div><div class="h2 gold">'+fixSym(v.price)+'</div></div><div class="cta" data-act="enquire" data-arg="Yacht'+MID+v.name+'">Request Charter</div>';
+  if(ev.length)out+='<div style="margin-top:24px"><div class="cap" style="margin-bottom:12px">Experiences near this charter</div><div class="hscroll">'+ev.map(function(e){return miniCard('event',e.id,e.name,e.city+MID+dateRange(e.start,e.end),e.id)}).join('')+'</div></div>';
+  return out+'</div>';
 }
-function eventScreen(id){const e=event(id);const cs=csEvent(e);const k=e.type==='f1'?'Formula 1':'Experience';const jc=cs.jet?AIR[cs.jet].city:'';
-  return `<div class="back" onclick="back()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#F0EDE8" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></div>
-   ${poster(e.id,420,`<div class="on"><div style="display:flex;gap:8px;align-items:center"><span class="pill">${k}</span>${e.spots?'<span class="chip pend">'+e.spots+' spots left</span>':''}</div><div class="hero" style="font-size:40px;margin-top:8px">${e.name}</div><div class="lab2">${e.city} · ${dateRange(e.start,e.end)}</div></div>`)}
-   <div class="pad" style="padding-bottom:60px"><div class="body" style="margin:8px 0 24px">${e.desc}</div>
-    <div class="card cardp col" style="gap:11px"><div class="cap">What's included</div>${e.inc.map(i=>`<div style="display:flex;gap:10px;align-items:center"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#C4A96B" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span class="lab2">${i}</span></div>`).join('')}</div>
-    ${e.social?`<div class="lab2" style="margin-top:16px">${e.social}</div>`:''}
-    <div class="col" style="gap:3px;margin:24px 0"><div class="cap">From</div><div class="h2 gold">${e.price}</div></div>
-    <div class="cta" onclick="enquire('Event · ${e.name}')">${e.type==='f1'?'Request Tickets':'Request This Experience'}</div>
-    ${cs.jet?`<div class="banner" style="margin-top:16px;display:flex;gap:12px;align-items:center" onclick="go('jets')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#C4A96B" stroke-width="1.5"><path d="M2 16l20-7-9 12-2-6-9 1z"/></svg><div style="flex:1"><div class="label">Flying in to ${jc}?</div><div class="cap" style="letter-spacing:.04em">See private jet quotes for these dates</div></div><span class="gold">→</span></div>`:''}
-    ${cs.ve.length?`<div style="margin-top:16px"><div class="cap" style="margin-bottom:12px">Yachts in the harbour</div><div class="hscroll">${cs.ve.map(v=>miniCard({seed:v.id,title:v.name,sub:v.len+'m · '+v.region,open:`{t:'vessel',id:'${v.id}'}`})).join('')}</div></div>`:''}
-   </div>`;
+function eventScreen(id){var e=event(id);var cs=csEvent(e);var k=e.type==='f1'?'Formula 1':'Experience';var jc=cs.jet?AIR[cs.jet].city:'';
+  var out=backBtn()+poster(e.id,420,'<div class="on"><div style="display:flex;gap:8px;align-items:center"><span class="pill">'+k+'</span>'+(e.spots?'<span class="chip pend">'+e.spots+' spots left</span>':'')+'</div><div class="hero" style="font-size:40px;margin-top:8px">'+e.name+'</div><div class="lab2">'+e.city+MID+dateRange(e.start,e.end)+'</div></div>');
+  out+='<div class="pad" style="padding-bottom:60px"><div class="body" style="margin:8px 0 24px">'+e.desc+'</div>';
+  out+='<div class="card cardp col" style="gap:11px"><div class="cap">What is included</div>'+e.inc.map(function(i){return '<div style="display:flex;gap:10px;align-items:center"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#C4A96B" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span class="lab2">'+i+'</span></div>'}).join('')+'</div>';
+  if(e.social)out+='<div class="lab2" style="margin-top:16px">'+e.social+'</div>';
+  out+='<div class="col" style="gap:3px;margin:24px 0"><div class="cap">From</div><div class="h2 gold">'+fixSym(e.price)+'</div></div><div class="cta" data-act="enquire" data-arg="Event'+MID+e.name+'">'+(e.type==='f1'?'Request Tickets':'Request This Experience')+'</div>';
+  if(cs.jet)out+='<div class="banner" data-act="go" data-arg="jets" style="margin-top:16px;display:flex;gap:12px;align-items:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#C4A96B" stroke-width="1.5"><path d="M2 16l20-7-9 12-2-6-9 1z"/></svg><div style="flex:1"><div class="label">Flying in to '+jc+'?</div><div class="cap" style="letter-spacing:.04em">See private jet quotes for these dates</div></div><span class="gold">-></span></div>';
+  if(cs.ve.length)out+='<div style="margin-top:16px"><div class="cap" style="margin-bottom:12px">Yachts in the harbour</div><div class="hscroll">'+cs.ve.map(function(v){return miniCard('vessel',v.id,v.name,v.len+'m'+MID+v.region,v.id)}).join('')+'</div></div>';
+  return out+'</div>';
 }
-
-function enquire(s){open({t:'enquiry',s});}
 function enquiryScreen(s){
-  return `<div class="pad safe" style="padding-bottom:40px">
-   <div style="margin-bottom:8px" class="tap" onclick="back()"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8A8880" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
-   <div class="h1" style="margin-bottom:24px">Send request</div>
-   <div class="card cardp col" style="gap:8px;margin-bottom:24px"><div class="cap">Your request</div><div class="h3">${s}</div></div>
-   <div class="col" style="gap:16px;margin-bottom:24px">
-     <div class="col" style="gap:8px"><div class="cap">Name</div><input id="q_name" value="James Ellison"></div>
-     <div class="col" style="gap:8px"><div class="cap">WhatsApp</div><input id="q_wa" value="+44 7700 900123"></div></div>
-   <div class="cta" onclick="sendReq()">Send request</div>
-   <div class="tap" style="text-align:center;padding:14px;color:var(--gold-warm);font-size:13px" onclick="concierge()">or WhatsApp us now</div></div>`;
+  return '<div class="pad safe" style="padding-bottom:40px"><div style="margin-bottom:8px" data-act="back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8A8880" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></div>'+
+   '<div class="h1" style="margin-bottom:24px">Send request</div><div class="card cardp col" style="gap:8px;margin-bottom:24px"><div class="cap">Your request</div><div class="h3">'+s+'</div></div>'+
+   '<div class="col" style="gap:16px;margin-bottom:24px"><div class="col" style="gap:8px"><div class="cap">Name</div><input id="q_name" value="James Ellison"></div><div class="col" style="gap:8px"><div class="cap">WhatsApp</div><input id="q_wa" value="+44 7700 900123"></div></div>'+
+   '<div class="cta" data-act="sendreq">Send request</div><div style="text-align:center;padding:14px;color:var(--gold-warm);font-size:13px" data-act="concierge">or WhatsApp us now</div></div>';
 }
-function sendReq(){open({t:'confirm'});}
 function confirmScreen(){
-  return `<div style="height:100%;display:flex;align-items:center;justify-content:center"><div style="text-align:center;padding:32px;display:flex;flex-direction:column;align-items:center;gap:20px">
-   <div style="width:72px;height:72px;border-radius:999px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#D4B97A" stroke-width="1.6"><path d="M4 12l5 5L20 6"/></svg></div>
-   <div class="h1">Request received</div><div class="body" style="max-width:24ch">Your concierge will confirm within 2 hours.</div>
-   <div class="cta" style="padding:0 28px;margin-top:8px" onclick="go('home')">Back to Happiness</div></div></div>`;
+  return '<div style="height:100%;display:flex;align-items:center;justify-content:center"><div style="text-align:center;padding:32px;display:flex;flex-direction:column;align-items:center;gap:20px"><div style="width:72px;height:72px;border-radius:999px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#D4B97A" stroke-width="1.6"><path d="M4 12l5 5L20 6"/></svg></div><div class="h1">Request received</div><div class="body" style="max-width:24ch">Your concierge will confirm within 2 hours.</div><div class="cta" style="padding:0 28px;margin-top:8px" data-act="go" data-arg="home">Back to Happiness</div></div></div>';
 }
-
-let toastT;
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800);}
-function concierge(){toast('Opens WhatsApp to your concierge');}
 
 render();
 </script>
