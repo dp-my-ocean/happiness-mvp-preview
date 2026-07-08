@@ -14,6 +14,7 @@
   html,body{margin:0;height:100%}
   body{background:#000;color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
   [data-act]{cursor:pointer}  /* iOS Safari fires click on non-buttons only with a pointer cursor */
+  svg{pointer-events:none}    /* taps on an icon land on its parent button, not the SVG */
   #stage{height:100dvh;width:100vw;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% -10%,#100E0B,#000 60%)}
   #device{position:relative;width:100vw;height:100dvh;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
   @media(min-width:600px){
@@ -50,7 +51,7 @@
   .cta{display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;border:1px solid var(--gold);color:var(--gold-warm);font-size:13px;letter-spacing:.1em;text-transform:uppercase;user-select:none;transition:transform .1s}
   .cta:active{transform:scale(.975)}
   .cta.ghost{border-color:var(--border-strong);color:var(--text)}
-  .chipbtn{border-radius:999px;border:.5px solid var(--border);padding:8px 15px;font-size:13px;color:var(--text-2);white-space:nowrap;user-select:none}
+  .chipbtn{border-radius:999px;border:.5px solid var(--border);padding:0 16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:var(--text-2);white-space:nowrap;user-select:none}
   .chipbtn.on{border:1px solid var(--gold);color:var(--gold-warm)}
   .divider{height:.5px;background:var(--border)}
   .banner{border:.5px solid var(--gold-muted);background:var(--surface);border-radius:12px;padding:14px}
@@ -140,10 +141,8 @@ function toast(m){var t=$('toast');t.textContent=m;t.className='show';clearTimeo
 function concierge(){toast('Opens WhatsApp to your concierge')}
 
 /* ---------- event delegation (robust on iOS) ---------- */
-document.addEventListener('click',function(e){
-  var el=e.target.closest?e.target.closest('[data-act]'):null;
-  if(!el)return;
-  var a=el.getAttribute('data-act'), arg=el.getAttribute('data-arg');
+function doAct(a,el){
+  var arg=el.getAttribute('data-arg');
   if(a==='go')go(arg);
   else if(a==='open')open({t:el.getAttribute('data-t'),id:arg});
   else if(a==='back')back();
@@ -155,7 +154,18 @@ document.addEventListener('click',function(e){
   else if(a==='setgroup'){yachtGroup=arg;render()}
   else if(a==='setcat'){evCat=arg;render()}
   else if(a==='pax'){jetPax=Math.max(1,jetPax+parseInt(arg,10));render()}
-});
+}
+/* Walk up via parentNode — works even when the tap lands on an SVG (old Safari
+   SVGElement has no .closest). Stops at document (no getAttribute). */
+function onTap(e){
+  var node=e.target;
+  while(node&&node.getAttribute){
+    var a=node.getAttribute('data-act');
+    if(a){doAct(a,node);return}
+    node=node.parentNode;
+  }
+}
+document.addEventListener('click',onTap,false);
 
 /* ---------- render ---------- */
 function tabIco(t){
